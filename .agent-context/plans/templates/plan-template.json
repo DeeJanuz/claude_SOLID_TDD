@@ -1,0 +1,129 @@
+{
+  "_README": {
+    "purpose": "This template defines the structure for TDD implementation plans. Plans are created by the tdd-implementor agent and reviewed by the plan-analyzer agent in an iterative cycle until approval.",
+
+    "CRITICAL": "⚠️  ALWAYS PRESERVE THIS _README SECTION WHEN CREATING NEW PLAN FILES. These instructions provide essential context and must never be lost.",
+
+    "workflow": [
+      "1. tdd-implementor: Creates plan from template, populates version 1, saves to .agent-context/plans/{test-name}-plan.json",
+      "2. tdd-implementor: Sets status to 'under_review', passes plan to plan-analyzer agent",
+      "3. plan-analyzer: Reviews version 1 (versions[0]), populates feedback section",
+      "4. plan-analyzer: Sets feedback.approved to true (proceed) or false (revise)",
+      "5. If revision needed: tdd-implementor creates NEW version at versions[0], increments currentVersion, updates status",
+      "6. Repeat steps 2-5 until approved",
+      "7. tdd-implementor: Implements approved plan, marks status as 'implemented'"
+    ],
+
+    "versionManagement": {
+      "rule": "NEWEST VERSION ALWAYS AT versions[0]",
+      "explanation": "When creating a new version, INSERT it at the beginning of the versions array. Previous versions shift down. This keeps the current plan at a consistent index.",
+      "example": "versions: [v3_newest, v2_middle, v1_oldest]"
+    },
+
+    "agentResponsibilities": {
+      "tdd-implementor": [
+        "Read staged tests from .agent-context/staged-tests/",
+        "Read this template from .agent-context/plans/templates/plan-template.json",
+        "Create plan using this template (preserving _README)",
+        "Populate metadata and version 1 with implementation strategy",
+        "Submit plan to plan-analyzer",
+        "Revise plan based on feedback by adding new version",
+        "Implement code once approved",
+        "Mark plan as 'implemented' when tests pass"
+      ],
+      "plan-analyzer": [
+        "Review current version (versions[0])",
+        "Evaluate against SOLID principles and best practices",
+        "Populate feedback section with detailed analysis",
+        "Set approved flag and provide clear guidance",
+        "Return plan to tdd-implementor"
+      ]
+    },
+
+    "fileNaming": "Plans should be named descriptively: {feature-name}-{test-aspect}-plan.json (e.g., 'user-auth-login-plan.json', 'payment-validation-plan.json')"
+  },
+
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "TDD implementation plan tracking iterations through review cycles until approval",
+
+  "metadata": {
+    "testFile": "path/to/staged-test-file.md",
+    "testIdentifier": "descriptive-name-of-test-or-test-group",
+    "createdAt": "ISO 8601 timestamp",
+    "lastModified": "ISO 8601 timestamp"
+  },
+
+  "currentVersion": 1,
+  "status": "draft",
+
+  "_statusValues": {
+    "description": "Valid status values for tracking plan lifecycle",
+    "values": [
+      "draft - Initial plan creation, not yet submitted for review",
+      "under_review - Submitted to plan-analyzer agent for review",
+      "revision_needed - Plan-analyzer has requested changes",
+      "approved - Plan-analyzer has approved, ready for implementation",
+      "implemented - Code has been written and tests are passing"
+    ]
+  },
+
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "ISO 8601 timestamp",
+
+      "planSummary": "High-level overview of what test(s) this plan addresses and the overall implementation strategy. Should be 2-4 sentences.",
+
+      "implementationDetails": {
+        "testIdentifier": "Name or description of the test(s) being implemented",
+
+        "currentState": "Detailed description of why the test(s) are currently failing. Include error messages, missing functionality, or architectural gaps.",
+
+        "proposedApproach": "Comprehensive explanation of the implementation strategy. Describe the solution architecture, key design decisions, and how it integrates with existing code.",
+
+        "solidPrinciplesApplied": [
+          "Single Responsibility: Explanation of how this principle guides the implementation",
+          "Open/Closed: Explanation of how this principle guides the implementation",
+          "Liskov Substitution: Explanation if applicable",
+          "Interface Segregation: Explanation if applicable",
+          "Dependency Inversion: Explanation if applicable"
+        ],
+
+        "filesAffected": [
+          "path/to/file1.ts - Description of changes (create/modify)",
+          "path/to/file2.ts - Description of changes (modify)"
+        ],
+
+        "implementationSteps": [
+          "Step 1: Specific, actionable step with clear deliverable",
+          "Step 2: Specific, actionable step with clear deliverable",
+          "Step 3: Specific, actionable step with clear deliverable"
+        ],
+
+        "potentialRisks": [
+          "Risk 1: Description and mitigation strategy",
+          "Risk 2: Description and mitigation strategy"
+        ],
+
+        "minimumViableImplementation": "Description of the absolute simplest implementation that will make the test(s) pass without over-engineering. Focus on what's necessary now, not what might be needed later."
+      },
+
+      "feedback": {
+        "reviewer": "plan-analyzer",
+        "reviewedAt": null,
+        "approved": false,
+
+        "comments": [
+          "General feedback about the plan quality, clarity, and approach"
+        ],
+
+        "suggestedChanges": [
+          "Specific change 1: Detailed explanation of what should be modified and why",
+          "Specific change 2: Detailed explanation of what should be modified and why"
+        ],
+
+        "approvalNotes": "If approved: summary of strengths and any minor suggestions for implementation phase"
+      }
+    }
+  ]
+}

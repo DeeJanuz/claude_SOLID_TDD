@@ -1,0 +1,158 @@
+{
+  "_README": {
+    "purpose": "This template defines the structure for refactoring plans in the TDD cycle. After tests pass (Green phase), this plan guides the Refactor phase to improve code quality while maintaining all passing tests.",
+
+    "CRITICAL": "⚠️  ALWAYS PRESERVE THIS _README SECTION WHEN CREATING NEW REFACTOR PLAN FILES. These instructions provide essential context and must never be lost.",
+
+    "workflow": [
+      "1. tdd-implementor: After ALL tests in staged-test document pass, analyze complete implementation for refactoring opportunities",
+      "2. tdd-implementor: Reads template from .agent-context/plans/templates/refactor-plan-template.json",
+      "3. tdd-implementor: Creates refactor plan from template, saves to .agent-context/plans/{feature-name}-refactor-plan.json",
+      "4. tdd-implementor: Sets status to 'under_review', passes plan to plan-analyzer agent",
+      "5. plan-analyzer: Reviews version 1 (versions[0]), evaluates refactoring strategy",
+      "6. plan-analyzer: Sets feedback.approved to true (proceed) or false (revise)",
+      "7. If revision needed: tdd-implementor creates NEW version at versions[0], increments currentVersion",
+      "8. Repeat steps 4-7 until approved",
+      "9. tdd-implementor: Executes refactor, runs ALL tests to ensure they still pass, marks status as 'completed'"
+    ],
+
+    "versionManagement": {
+      "rule": "NEWEST VERSION ALWAYS AT versions[0]",
+      "explanation": "When creating a new version, INSERT it at the beginning of the versions array. Previous versions shift down.",
+      "example": "versions: [v3_newest, v2_middle, v1_oldest]"
+    },
+
+    "agentResponsibilities": {
+      "tdd-implementor": [
+        "Analyze complete implementation after ALL tests pass",
+        "Identify code smells, duplication, and design improvements across full implementation",
+        "Read template from .agent-context/plans/templates/refactor-plan-template.json",
+        "Create refactor plan using this template (preserving _README)",
+        "Submit plan to plan-analyzer",
+        "Revise plan based on feedback by adding new version",
+        "Execute approved refactor",
+        "Run ALL tests to verify no behavior changes",
+        "Mark plan as 'completed' when tests still pass"
+      ],
+      "plan-analyzer": [
+        "Review current version (versions[0])",
+        "Evaluate refactoring strategy for safety and value",
+        "Ensure refactor maintains test compatibility",
+        "Populate feedback section with analysis",
+        "Set approved flag and provide guidance",
+        "Return plan to tdd-implementor"
+      ]
+    },
+
+    "refactorPrinciples": [
+      "NEVER change test assertions or expected behavior",
+      "ALL tests must remain passing after refactor",
+      "Refactor in small, verifiable steps",
+      "Focus on improving design, not adding features",
+      "Common targets: duplication, naming, structure, SOLID violations"
+    ],
+
+    "fileNaming": "Refactor plans should be named: {feature-name}-refactor-plan.json (e.g., 'user-auth-refactor-plan.json', 'payment-processing-refactor-plan.json')"
+  },
+
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Refactoring plan for improving code quality after tests pass (TDD Green → Refactor phase)",
+
+  "metadata": {
+    "relatedImplementationPlan": "path/to/original-implementation-plan.json",
+    "relatedTestFile": "path/to/staged-test-file.md",
+    "refactorScope": "description of what code area is being refactored",
+    "createdAt": "ISO 8601 timestamp",
+    "lastModified": "ISO 8601 timestamp"
+  },
+
+  "currentVersion": 1,
+  "status": "draft",
+
+  "_statusValues": {
+    "description": "Valid status values for refactor plan lifecycle",
+    "values": [
+      "draft - Initial refactor plan creation, not yet submitted for review",
+      "under_review - Submitted to plan-analyzer agent for review",
+      "revision_needed - Plan-analyzer has requested changes",
+      "approved - Plan-analyzer has approved, ready to execute refactor",
+      "completed - Refactor executed and all tests still passing"
+    ]
+  },
+
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "ISO 8601 timestamp",
+
+      "refactorSummary": "High-level overview of what is being refactored and why. Should be 2-4 sentences explaining the quality improvement goals.",
+
+      "refactoringDetails": {
+        "codeSmellsIdentified": [
+          "Code smell 1: Description and location (file:line)",
+          "Code smell 2: Description and location (file:line)"
+        ],
+
+        "currentStateAnalysis": "Detailed analysis of the current implementation. What works but could be better? What violates SOLID principles or best practices?",
+
+        "refactoringStrategy": "Comprehensive explanation of the refactoring approach. Describe what will change, how it improves design, and how it maintains behavior.",
+
+        "solidPrinciplesImproved": [
+          "Single Responsibility: How this refactor improves adherence to this principle",
+          "Open/Closed: How this refactor improves adherence to this principle",
+          "Liskov Substitution: If applicable",
+          "Interface Segregation: If applicable",
+          "Dependency Inversion: If applicable"
+        ],
+
+        "filesAffected": [
+          "path/to/file1.ts - Description of refactoring changes",
+          "path/to/file2.ts - Description of refactoring changes"
+        ],
+
+        "refactoringSteps": [
+          "Step 1: Specific refactoring action with clear outcome",
+          "Step 2: Run tests to verify behavior unchanged",
+          "Step 3: Next refactoring action",
+          "Step 4: Run tests again",
+          "Note: Interleave refactoring steps with test runs for safety"
+        ],
+
+        "potentialRisks": [
+          "Risk 1: Description and how to detect/prevent it",
+          "Risk 2: Description and how to detect/prevent it"
+        ],
+
+        "behaviorsToPreserve": [
+          "Critical behavior 1 that must not change",
+          "Critical behavior 2 that must not change"
+        ],
+
+        "safetyMeasures": "How will you ensure tests continue passing? What verification steps will you take at each stage?",
+
+        "successCriteria": [
+          "All existing tests pass without modification",
+          "Code quality improvement metric 1 (e.g., reduced duplication)",
+          "Code quality improvement metric 2 (e.g., clearer responsibilities)"
+        ]
+      },
+
+      "feedback": {
+        "reviewer": "plan-analyzer",
+        "reviewedAt": null,
+        "approved": false,
+
+        "comments": [
+          "General feedback about the refactor plan safety, value, and approach"
+        ],
+
+        "suggestedChanges": [
+          "Specific change 1: Detailed explanation of what should be modified and why",
+          "Specific change 2: Detailed explanation of what should be modified and why"
+        ],
+
+        "approvalNotes": "If approved: summary of refactoring strengths and any minor suggestions for execution phase"
+      }
+    }
+  ]
+}
